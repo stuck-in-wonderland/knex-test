@@ -1,4 +1,4 @@
-import { migrate, seed } from "#postgres/knex.js";
+import knex, { migrate, seed } from "#postgres/knex.js";
 import { Command } from "commander";
 const program = new Command();
 
@@ -22,5 +22,13 @@ program.command("seed [action] [arg]").action(async (action, arg) => {
     if (action === "make") await seed.make(arg);
     process.exit(0);
 });
+program
+    .command("add_spreadsheet")
+    .argument("[spreadsheet_id]")
+    .action(async (spreadsheetId) => {
+        if (!spreadsheetId) return;
+        await knex.into("spreadsheets").insert({ spreadsheet_id: spreadsheetId });
+        process.exit(0);
+    });
 program.command("default", { isDefault: true }).action(() => {});
 program.parse();
