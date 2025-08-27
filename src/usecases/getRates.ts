@@ -1,8 +1,7 @@
 import knex from "#postgres/knex.js";
-import { YYYYMMDD } from "#utils/date.js";
 
-export const getRates = async (date: Date) => {
-    const [rate] = await knex("box_rates").where({ created_at: YYYYMMDD(date) });
+export const getRates = async (date: string) => {
+    const [rate] = await knex("box_rates").where({ created_at: date });
     if (rate) {
         const warehouseBoxRates = await knex("warehouse_box_rates")
             .where({ box_rate_id: rate.id })
