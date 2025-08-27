@@ -8,6 +8,7 @@ export const getRates = async () => {
     try {
         const rates = await queryBoxRates(today);
         addRates(rates.response.data);
+        log("Updated rates");
     } catch (e: any) {
         if ("message" in e && e.message) {
             error(e.message.toString());

@@ -18,9 +18,10 @@ const sheetsColumnNames = [
 ];
 
 export const updateSheets = async () => {
+    const today = dateToday();
     const spreadsheets = await getSpreadsheets();
     if (!spreadsheets.length) return;
-    const rates = await getRates(dateToday());
+    const rates = await getRates(today);
     if (!rates) return;
     const lastRowIndex = rates.warehouses_list.length + 1;
     const values = rates.warehouses_list.map((rate) => {
