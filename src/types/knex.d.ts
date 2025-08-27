@@ -1,5 +1,4 @@
 import { Knex } from "knex";
-
 declare module "knex/types/tables.js" {
     interface Spreadsheet {
         spreadsheet_id: number;
@@ -18,17 +17,17 @@ declare module "knex/types/tables.js" {
     }
     interface WarehouseBoxRate {
         id: number;
-        box_rate_id: string;
-        warehouse_id: string;
-        box_delivery_base: string;
-        box_delivery_coef_expr: string;
-        box_delivery_liter: string;
-        box_delivery_marketplace_base: string;
-        box_delivery_marketplace_coef_expr: string;
-        box_delivery_marketplace_liter: string;
-        box_storage_base: string;
-        box_storage_coef_expr: string;
-        box_storage_liter: string;
+        box_rate_id: number;
+        warehouse_id: number;
+        box_delivery_base: number;
+        box_delivery_coef_expr: number;
+        box_delivery_liter: number;
+        box_delivery_marketplace_base: number;
+        box_delivery_marketplace_coef_expr: number;
+        box_delivery_marketplace_liter: number;
+        box_storage_base: number;
+        box_storage_coef_expr: number;
+        box_storage_liter: number;
     }
     interface Tables {
         box_rates: BoxRate;
