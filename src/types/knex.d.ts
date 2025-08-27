@@ -1,7 +1,7 @@
 import { Knex } from "knex";
 declare module "knex/types/tables.js" {
     interface Spreadsheet {
-        spreadsheet_id: number;
+        spreadsheet_id: string;
     }
     // Я вынес склады в отдельную таблицу,
     // чтобы уменьшить место, занимаемое БД
