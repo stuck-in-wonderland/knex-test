@@ -3,6 +3,10 @@ declare module "knex/types/tables.js" {
     interface Spreadsheet {
         spreadsheet_id: number;
     }
+    // Я вынес склады в отдельную таблицу,
+    // чтобы уменьшить место, занимаемое БД
+    // И чтобы показать, как я могу работать
+    // с отношениями таблиц
     interface Warehouse {
         id: number;
         warehouse_name: string;

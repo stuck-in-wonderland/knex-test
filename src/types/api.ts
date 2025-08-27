@@ -15,7 +15,7 @@ export type WarehouseBoxRate = {
 export type WarehouseBoxRatesData = {
     dtNextBox: string;
     dtTillMax: string;
-    warehouseList: WarehouseBoxRate[];
+    warehouseList: WarehouseBoxRate[] | null;
 };
 
 export type WarehouseBoxRatesResponse = {
