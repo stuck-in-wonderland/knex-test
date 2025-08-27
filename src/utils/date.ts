@@ -5,3 +5,7 @@ export const YYYYMMDD = (date: Date) => {
     // форматировать ее как надо
     return date.toLocaleDateString("en-CA");
 };
+
+export const dateToday = () => {
+    return YYYYMMDD(new Date());
+};
