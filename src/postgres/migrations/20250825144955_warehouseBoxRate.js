@@ -16,6 +16,7 @@ export async function up(knex) {
         table.float("box_storage_base").nullable();
         table.float("box_storage_coef_expr").nullable();
         table.float("box_storage_liter").nullable();
+        table.unique(["box_rate_id", "warehouse_id"]);
     });
 }
 
